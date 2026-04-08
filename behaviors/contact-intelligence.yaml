@@ -1,0 +1,8 @@
+bundle:
+  name: contact-intelligence-behavior
+  version: 1.0.0
+  description: Cross-app contact management with gather-assemble-confirm-write workflow
+
+agents:
+  include:
+    - contacts:contact-manager
