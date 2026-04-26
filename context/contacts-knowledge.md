@@ -9,10 +9,16 @@ The contact-manager agent handles creating and updating contacts from fragments 
 Always check for duplicates before creating. Use the server API:
 
 ```bash
-curl -s -H "Authorization: Bearer $API_KEY" "http://localhost:8420/api/contacts/search?q=NAME"
+curl -s "http://localhost:8420/api/contacts/search?q=NAME"
 ```
 
+No auth header needed for localhost — the server trusts same-machine requests.
 This returns names, phones, emails, and addresses from the macOS Contacts database.
+
+To list all contacts with pagination:
+```bash
+curl -s "http://localhost:8420/api/contacts?limit=50&offset=0"
+```
 
 ## Creating Contacts via AppleScript
 
